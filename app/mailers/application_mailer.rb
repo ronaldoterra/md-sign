@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ApplicationMailer < ActionMailer::Base
+  add_delivery_method :microsoft_graph, MicrosoftGraphMailer
+
   default from: 'DocuSeal <info@docuseal.com>'
   layout 'mailer'
 

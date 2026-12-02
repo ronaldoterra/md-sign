@@ -15,6 +15,16 @@ module ActionMailerConfigsInterceptor
       return message
     end
 
+    if MicrosoftGraphMailer.enabled?
+      address = Mail::Address.new(MicrosoftGraphMailer.sender)
+      address.display_name = message[:from].try(:display_names)&.first
+
+      message.delivery_method(MicrosoftGraphMailer)
+      message.from = address.format
+
+      return message
+    end
+
     if Rails.env.production? && Rails.application.config.action_mailer.delivery_method
       from = ENV.fetch('SMTP_FROM').to_s.split(',').sample
 

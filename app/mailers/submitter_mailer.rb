@@ -281,13 +281,17 @@ class SubmitterMailer < ApplicationMailer
     Submitters.select_attachments_for_download(last_submitter)
   end
 
+  def max_attachments_size
+    MicrosoftGraphMailer.enabled? ? MicrosoftGraphMailer::MAX_ATTACHMENTS_SIZE : MAX_ATTACHMENTS_SIZE
+  end
+
   def add_attachments_with_size_limit(submitter, storage_attachments, current_size, filename_format = nil)
     total_size = current_size
 
     storage_attachments.each do |attachment|
       total_size += attachment.byte_size
 
-      break if total_size >= MAX_ATTACHMENTS_SIZE
+      break if total_size >= max_attachments_size
 
       filename = Submitters.build_document_filename(submitter, attachment.blob, filename_format)
       attachments[filename.to_s.tr('"', "'")] = attachment.download
