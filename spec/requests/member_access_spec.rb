@@ -2,6 +2,19 @@
 
 describe 'Member role access' do
   let(:account) { create(:account) }
+  let!(:private_template) { build_template(admin, 'Partner loan agreement') }
+  let!(:shared_template) { build_template(admin, 'Team NDA') }
+  let!(:member_template) { build_template(member, 'Member offer letter') }
+  let!(:other_member_template) { build_template(other_member, 'Other member doc') }
+  let!(:admin_private_submission) do
+    create(:submission, :with_submitters, template: private_template, created_by_user: admin)
+  end
+  let!(:admin_shared_submission) do
+    create(:submission, :with_submitters, template: shared_template, created_by_user: admin)
+  end
+  let!(:member_shared_submission) do
+    create(:submission, :with_submitters, template: shared_template, created_by_user: member)
+  end
   let(:admin) { create(:user, account:, role: User::ADMIN_ROLE) }
   let(:member) { create(:user, account:, role: User::MEMBER_ROLE) }
   let(:other_member) { create(:user, account:, role: User::MEMBER_ROLE) }
@@ -11,21 +24,6 @@ describe 'Member role access' do
     Template.create!(account:, author:, name:, folder: account.default_template_folder,
                      submitters: [{ 'name' => 'First Party', 'uuid' => SecureRandom.uuid }],
                      fields: [], schema: [])
-  end
-
-  let!(:private_template) { build_template(admin, 'Partner loan agreement') }
-  let!(:shared_template) { build_template(admin, 'Team NDA') }
-  let!(:member_template) { build_template(member, 'Member offer letter') }
-  let!(:other_member_template) { build_template(other_member, 'Other member doc') }
-
-  let!(:admin_private_submission) do
-    create(:submission, :with_submitters, template: private_template, created_by_user: admin)
-  end
-  let!(:admin_shared_submission) do
-    create(:submission, :with_submitters, template: shared_template, created_by_user: admin)
-  end
-  let!(:member_shared_submission) do
-    create(:submission, :with_submitters, template: shared_template, created_by_user: member)
   end
 
   before do
