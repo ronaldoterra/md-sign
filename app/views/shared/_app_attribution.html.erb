@@ -1,0 +1,14 @@
+<p>
+  <%= t('powered_by') %>
+  <a href="<%= Docuseal::PRODUCT_URL %>" target="_blank" rel="noopener" class="underline"><%= Docuseal.product_name %></a>,
+  open source software licensed under the
+  <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener" class="underline">AGPLv3</a>.
+</p>
+<% if ENV['SOURCE_CODE_URL'].present? %>
+  <p class="mt-1">
+    <a href="<%= ENV['SOURCE_CODE_URL'] %>" target="_blank" rel="noopener" class="underline">Source code</a>
+  </p>
+<% end %>
+<% if Docuseal.version.present? && can?(:manage, EncryptedConfig) %>
+  <p class="mt-1 text-xs">v<%= Docuseal.version %></p>
+<% end %>
