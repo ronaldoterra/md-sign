@@ -1,0 +1,7 @@
+<% if EntraId.enabled? %>
+  <div class="divider my-6"><%= t('or') %></div>
+  <%= link_to entra_id_sign_in_path, class: 'white-button w-full flex items-center justify-center gap-2', data: { turbo: false } do %>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" class="w-5 h-5" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+    <span>Sign in with Microsoft</span>
+  <% end %>
+<% end %>

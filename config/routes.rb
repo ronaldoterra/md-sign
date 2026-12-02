@@ -17,6 +17,9 @@ Rails.application.routes.draw do
   devise_for :users, path: '/', only: %i[sessions passwords],
                      controllers: { sessions: 'sessions', passwords: 'passwords' }
 
+  get 'auth/entra_id' => 'entra_id_sessions#new', as: :entra_id_sign_in
+  get 'auth/entra_id/callback' => 'entra_id_sessions#create', as: :entra_id_callback
+
   devise_scope :user do
     resource :invitation, only: %i[update] do
       get '' => :edit
