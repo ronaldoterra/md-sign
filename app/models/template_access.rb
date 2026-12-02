@@ -20,6 +20,7 @@
 #
 class TemplateAccess < ApplicationRecord
   ADMIN_USER_ID = -1
+  ALL_MEMBERS_ID = -2
 
   belongs_to :template
   belongs_to :user, optional: true

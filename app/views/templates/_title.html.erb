@@ -143,6 +143,12 @@
           <%= button_to button_title(title: t('archive'), disabled_with: t('archiving')[..-4], title_class: 'inline', icon: svg_icon('archive', class: 'w-6 h-6')), template_path(template), class: 'btn btn-outline btn-sm w-full', form_class: 'flex-1', method: :delete %>
         <% end %>
       <% end %>
+      <% if !template.archived_at? && can?(:manage, TemplateAccess.new(template:)) %>
+        <% team_shared = template.template_accesses.any? { |e| e.user_id == TemplateAccess::ALL_MEMBERS_ID } %>
+        <div class="flex-1">
+          <%= button_to button_title(title: team_shared ? 'Unshare with team' : 'Share with team', disabled_with: team_shared ? 'Unsharing' : 'Sharing', title_class: 'inline', icon: svg_icon(team_shared ? 'lock' : 'users', class: 'w-6 h-6')), template_team_share_path(template), method: team_shared ? :delete : :post, class: 'btn btn-outline btn-sm w-full', form_class: 'flex-1', data: { turbo_confirm: team_shared ? 'Members will no longer see this template. Continue?' : 'All members will be able to see and send this template. Continue?' } %>
+        </div>
+      <% end %>
       <% if can?(:create, current_account.templates.new(author: current_user)) %>
         <div class="flex-1">
           <%= link_to new_template_clone_path(template), class: 'btn btn-outline btn-sm w-full', data: { turbo_frame: :modal, native_modal: :medium } do %>
