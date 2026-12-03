@@ -47,10 +47,18 @@
         <%= t('signing_certificates') %>
       </h2>
       <% if can?(:create, @encrypted_config) %>
-        <%= link_to new_settings_esign_path, class: 'btn btn-primary btn-md', aria: { label: t('upload_certificate') }, data: { turbo_frame: 'modal' } do %>
-          <%= svg_icon('plus', class: 'w-6 h-6') %>
-          <span><%= t('upload_cert') %></span>
-        <% end %>
+        <div class="flex gap-2">
+          <% unless @pkcs_list.any? { |e| e['name'] == EsignSettingsController::BRANDED_CERT_NAME } %>
+            <%= button_to generate_settings_esign_path, method: :post, class: 'btn btn-neutral btn-md', title: 'Generate a MagikDev Sign certificate', data: { turbo_confirm: 'Generate a new MagikDev Sign certificate and use it for new signatures?' } do %>
+              <%= svg_icon('plus', class: 'w-6 h-6') %>
+              <span>MagikDev Sign cert</span>
+            <% end %>
+          <% end %>
+          <%= link_to new_settings_esign_path, class: 'btn btn-primary btn-md', aria: { label: t('upload_certificate') }, data: { turbo_frame: 'modal' } do %>
+            <%= svg_icon('plus', class: 'w-6 h-6') %>
+            <span><%= t('upload_cert') %></span>
+          <% end %>
+        </div>
       <% end %>
     </div>
     <%= render 'alert' %>

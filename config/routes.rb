@@ -201,7 +201,9 @@ Rails.application.routes.draw do
     resources :email, only: %i[index create destroy], controller: 'email_smtp_settings'
     resources :sso, only: %i[index], controller: 'sso_settings'
     resources :notifications, only: %i[index create], controller: 'notifications_settings'
-    resource :esign, only: %i[show create new update destroy], controller: 'esign_settings'
+    resource :esign, only: %i[show create new update destroy], controller: 'esign_settings' do
+      post :generate
+    end
     resources :users, only: %i[index]
     resources :archived_users, only: %i[index], path: 'users/:status', controller: 'users',
                                defaults: { status: :archived }
