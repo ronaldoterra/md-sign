@@ -1,4 +1,4 @@
-<div class="flex justify-between mt-4">
+<div class="flex justify-center gap-6 mt-4">
   <%- if controller_name != 'sessions' %>
     <%= link_to t('already_have_an_account'), new_session_path(resource_name, { lang: params[:lang] }.compact_blank), class: 'link link-hover mx-auto' %>
   <% end %>
