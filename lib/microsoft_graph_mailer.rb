@@ -48,7 +48,9 @@ class MicrosoftGraphMailer
 
     return resp if resp.status == 202
 
-    Rails.cache.delete(TOKEN_CACHE_KEY) if resp.status == 401
+    # A token issued before a permission was granted keeps failing with 403
+    # until it expires, so drop it and let the retry fetch a fresh one.
+    Rails.cache.delete(TOKEN_CACHE_KEY) if [401, 403].include?(resp.status)
 
     raise Error, "Graph sendMail failed (#{resp.status}): #{resp.body.to_s.first(500)}"
   end
