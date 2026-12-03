@@ -74,6 +74,16 @@ RSpec.describe MicrosoftGraphMailer do
     expect { described_class.new.deliver!(mail) }.to raise_error(described_class::Error, /403/)
   end
 
+  it 'drops the cached token after a 403 so the retry gets a fresh one' do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    stub_request(:post, send_url).to_return({ status: 403, body: '{}' }, { status: 202 })
+
+    expect { described_class.new.deliver!(mail) }.to raise_error(described_class::Error, /403/)
+    described_class.new.deliver!(mail)
+
+    expect(a_request(:post, token_url)).to have_been_made.twice
+  end
+
   it 'routes application mail through Graph from the sender mailbox' do
     allow(Rails.env).to receive(:production?).and_return(true)
 
